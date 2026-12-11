@@ -1,0 +1,41 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public TreeNode convertBST(TreeNode root) {
+        ArrayList<TreeNode> arr =new ArrayList<>();
+        inorder(root , arr);
+        int sum = 0;
+        int n = arr.size();
+        for(int i = n-1; i>=0; i--)
+        {
+            int temp = arr.get(i).val;
+            sum = sum+temp;
+            arr.get(i).val = sum;
+           
+           
+
+        }
+        return root;
+        
+    }
+    public void inorder(TreeNode root , ArrayList<TreeNode> arr)
+    {
+        if(root == null) return;
+        inorder(root.left , arr);
+        arr.add(root);
+        inorder(root.right , arr);
+    }
+}
